@@ -123,8 +123,11 @@ Rules:
   nested clone); (3) the parent of the project repo if it is not a repo and
   holds `CLAUDE.md` or `logs/`, or the working directory if it is a non-git
   dir containing the project repo. If none fits (project dir only), ask
-  where to write and write nothing before the answer. Never stage or commit
-  the log. File: `logs/log-YYYY-MM-DD.md` (create `logs/` if missing). The
+  where to write and write nothing before the answer. Do not stage or commit
+  the log by default; only when I ask (e.g. `log-me commit`), commit just
+  that day's log file in the repo that holds `logs/`, message "Add log
+  YYYY-MM-DD" (new file) or "Update log YYYY-MM-DD" (appended), never
+  push. File: `logs/log-YYYY-MM-DD.md` (create `logs/` if missing). The
   log day starts at 06:00: take the date from the current time minus 6
   hours, so before 06:00 it is still the previous day's file (the section
   heading keeps the real clock time). Never overwrite or rewrite existing
