@@ -18,3 +18,8 @@ instruction files are read at session start.
 
 To change a keyword: edit `vocabulary.md`, commit, then re-run `install.sh`
 on each machine after `git pull`.
+
+Long keywords can live in a sidecar file in `keywords/` instead of in
+`vocabulary.md`, which then holds only a one-line reference. `install.sh`
+copies `keywords/*.md` into a `keywords/` dir next to the target file
+(e.g. `~/.claude/keywords/`).

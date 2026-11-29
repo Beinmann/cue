@@ -86,6 +86,11 @@ Rules:
   "yes"; take the default for anything I leave unanswered. Differs from
   `quiz-me` (asks everything needed, before starting) and `chisel-me`
   (stops after a summary, no work).
+- **project-me**: bring a directory into my project structure (outer repo
+  for notes, ideas, logs, tickets; inner repo for the project): check,
+  report blockers, ask, then migrate. Full definition in the sidecar file
+  `keywords/project-me.md` next to this instructions file (`~/.claude/` for
+  Claude). Read it first, then follow it.
 - **spec-me**: specification by example, in two phases. Phase 1 (changes
   nothing): give me a numbered list of 3-10 cases (C1, C2, ...) for the
   current change (or what I'm pointing at): the situation or input, the

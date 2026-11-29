@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Install vocabulary.md into an agent's global (or a project's) instructions file.
+# Sidecar files in keywords/ are copied to a keywords/ dir next to the target.
 # Idempotent: the block between the markers is replaced on re-run.
 #
 #   ./install.sh claude            -> ~/.claude/CLAUDE.md
@@ -45,4 +46,11 @@ sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$tmp"
   printf '%s\n' "$end"
 } > "$target"
 rm -f "$tmp"
+
+# Sidecar files: keywords whose full definition lives in keywords/*.md are
+# copied next to the target file, where vocabulary.md refers to them.
+if [ -d "$here/keywords" ]; then
+  mkdir -p "$(dirname "$target")/keywords"
+  cp "$here"/keywords/*.md "$(dirname "$target")/keywords/"
+fi
 echo "installed vocabulary into $target"

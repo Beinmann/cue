@@ -18,6 +18,10 @@ This directory is where my personal keywords (all ending in `-me`, e.g.
    ~/.claude/CLAUDE.md`).
 4. Commit here. Do not push unless I say so.
 
+A keyword with a long definition may live in `keywords/<name>.md`
+(sidecar); `vocabulary.md` then keeps only a short reference. Currently:
+`project-me`. Edit the sidecar here, never the installed copy.
+
 ## Style
 
 - Keep the definition style: `- **name-me**: ...`, wrapped at ~78 columns,
