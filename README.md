@@ -17,7 +17,8 @@ of the target file is left alone. Start a new agent session afterwards;
 instruction files are read at session start.
 
 To change a keyword: edit `vocabulary.md`, commit, then re-run `install.sh`
-on each machine after `git pull`.
+on each machine after `git pull`. `./update.sh` does both: it pulls
+(fast-forward only) and runs `install.sh claude`.
 
 Long keywords can live in a sidecar file in `keywords/` instead of in
 `vocabulary.md`, which then holds only a one-line reference. `install.sh`
