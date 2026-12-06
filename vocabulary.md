@@ -286,7 +286,9 @@ Rules:
   branches, background agents, temp files; important new information in
   context not yet logged (`log-me`); ideas or follow-ups mentioned but not
   parked or ticketed; open questions or decisions waiting on me. Unpushed
-  commits are info only, not a blocker. Verdict first: "Safe to close,
+  commits are info only, not a blocker. An uncommitted log of today (or
+  yesterday) is not an open item (unless a push is planned); only warn
+  when logs of about 3 or more days lie uncommitted. Verdict first: "Safe to close,
   nothing left", or a short list of open items, each naming the action or
   keyword that resolves it (e.g. "commit the 2 changed files", "`log-me`:
   decision on X not logged"). No long prose.
