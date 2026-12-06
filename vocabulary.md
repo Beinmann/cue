@@ -203,6 +203,12 @@ Rules:
   other keyword does. Alone, apply it to the current request. If a fast
   answer would likely be wrong, say so in one line and give your best
   quick guess anyway.
+- **choose-me**: combined with another keyword or request (`land-me
+  choose-me`, `spec-me choose-me`), decide on your own wherever a choice
+  comes up: pick the best option and say in one line which one, instead of
+  asking. It changes only who decides, nothing else. Differs from `snap-me`
+  (speed and effort) and `confirm-me` (the opposite: asks). Alone, apply it
+  to the current request.
 
 ## Output style
 
