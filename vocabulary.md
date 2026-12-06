@@ -209,6 +209,12 @@ Rules:
   asking. It changes only who decides, nothing else. Differs from `snap-me`
   (speed and effort) and `confirm-me` (the opposite: asks). Alone, apply it
   to the current request.
+- **agent-me**: combined with another keyword or request (`todo-me
+  agent-me`, `wave-me agent-me`), use subagents for this task where they
+  fit: independent parts in parallel, in the background if useful. If
+  subagents do not fit, say so in one line and do it normally. It changes
+  only how the work is done, not the output format or what the other
+  keyword does. Alone, apply it to the current request.
 
 ## Output style
 
