@@ -37,8 +37,9 @@ Rules:
   - `close-me`: ⚠️ each open item
   - `progress-me`: ✅ done, 📍 current, 👉 next, ❓ waiting on me
   - `path-me`: as defined there
-  - `wave-me`: ❓ each held-back unclear item, ⚠️ failures
-  - `quiz-me`, `chisel-me`, `ask-me`, `confirm-me`: ❓ on the questions
+  - `wave-me`, `wave-me-light`: ❓ each held-back unclear item, ⚠️ failures
+  - `quiz-me`, `chisel-me`, `ask-me`, `confirm-me`, `collect-me`: ❓ on the
+    questions
   - all others: none, except ❓ for something waiting on me and ⚠️ for a
     real problem
 
@@ -67,7 +68,9 @@ Rules:
   worktree on one branch (one commit per item, one merge into `main`, as in
   `land-me`). Only a large change may get its own agent and branch. Ask me
   no questions about clear items; tell me which ones you started. Wave 2:
-  nothing is dropped. The unclear items are held back, not implemented. Ask
+  nothing is dropped. The unclear items are held back, not implemented. If
+  the project has a `questions.md` (see `wave-me-light`), read it first:
+  entries already answered there count as answers, open ones are asked. Ask
   me your questions in one batch (as in `quiz-me`) in the foreground and
   discuss until each can be implemented competently, then implement those in
   the background too. Failures (tests, merge conflicts) are reported, not
@@ -76,6 +79,28 @@ Rules:
   least the date, in that item's commit. Only merged items are marked;
   held-back, failed and unmerged ones stay untouched. Never move items to
   an archive; I do that myself later.
+- **wave-me-light**: like `wave-me`, but wave 2 is deferred. Wave 1 is the
+  same: everything clear is implemented in the background by one agent, in
+  one worktree on one branch (one commit per item, one merge into `main`),
+  with the same marking of merged items. The unclear items are held back,
+  not implemented, and I am not asked now. Instead write them to
+  `questions.md` in the project's outer (notes) directory, the one holding
+  the ideas or notes collection I pointed at (create it if missing): one
+  section per held-back item with the source item, the question(s), and a
+  proposed default for each; mark open entries with ❓. Also register the
+  project once by appending its absolute path to `~/.claude/questions-index.md`
+  (one path per line, no duplicates, create if missing), so a global
+  controller (`collect-me`) never has to scan everything. Failures are
+  reported, not forced. Differs from `wave-me` (asks right away).
+- **collect-me**: controller for deferred questions, run from any
+  directory. Read `~/.claude/questions-index.md`, then each listed
+  project's `questions.md`. Ask me all open questions in one batch, grouped
+  by project, each with its default so I can reply "yes" (❓ marks the
+  questions). Write my answers back into that project's `questions.md`,
+  marking each entry answered with the date. Implement nothing and touch
+  nothing else. Skip paths that no longer exist and say so. Differs from
+  `ask-me` (one project, then works) and `wave-me-light` (which writes the
+  questions).
 - **park-me**: capture the idea as a ticket or note (not code) and return to
   what we were doing.
 - **ticket-me**: create a ticket for this (what we're discussing or pointing
@@ -83,7 +108,9 @@ Rules:
 - **ask-me**: ask me 2-5 questions in one batch, then go ahead with the
   work on my answers, no further confirmation. Questions only where the
   answer changes what you build, each with a proposed default so I can reply
-  "yes"; take the default for anything I leave unanswered. Differs from
+  "yes"; take the default for anything I leave unanswered. If the project
+  has a `questions.md` (see `wave-me-light`), read it first and do not
+  re-ask answered entries. Differs from
   `quiz-me` (asks everything needed, before starting) and `chisel-me`
   (stops after a summary, no work).
 - **project-me**: bring a directory into my project structure (outer repo
@@ -203,6 +230,18 @@ Rules:
   other keyword does. Alone, apply it to the current request. If a fast
   answer would likely be wrong, say so in one line and give your best
   quick guess anyway.
+- **choose-me**: combined with another keyword or request (`land-me
+  choose-me`, `spec-me choose-me`), decide on your own wherever a choice
+  comes up: pick the best option and say in one line which one, instead of
+  asking. It changes only who decides, nothing else. Differs from `snap-me`
+  (speed and effort) and `confirm-me` (the opposite: asks). Alone, apply it
+  to the current request.
+- **agent-me**: combined with another keyword or request (`todo-me
+  agent-me`, `wave-me agent-me`), use subagents for this task where they
+  fit: independent parts in parallel, in the background if useful. If
+  subagents do not fit, say so in one line and do it normally. It changes
+  only how the work is done, not the output format or what the other
+  keyword does. Alone, apply it to the current request.
 
 ## Output style
 
