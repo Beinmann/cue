@@ -98,11 +98,19 @@ Rules:
   project's `questions.md`. Ask me all open questions in one batch, grouped
   by project, each with its default so I can reply "yes" (❓ marks the
   questions). Write my answers back into that project's `questions.md`,
-  marking each entry `answered YYYY-MM-DD` (and no longer ❓); the next
-  `wave-me` or `wave-me-light` in that project implements it. Implement nothing and touch
-  nothing else. Skip paths that no longer exist and say so. Differs from
-  `ask-me` (one project, then works) and `wave-me-light` (which writes the
-  questions).
+  marking each entry `answered YYYY-MM-DD` (and no longer ❓). Then
+  implement what was answered in this run, and only that: entries answered
+  earlier stay for the next `wave-me` or `wave-me-light`, and nothing else
+  is touched. One Agent subagent per project with answers from this run, in
+  the background (use `SendToProject` instead only if it is confirmed to
+  exist). The Agent tool has no cwd, so tell each subagent to cd into the
+  project, read its outer and inner `CLAUDE.md` and README first, and
+  follow `wave-me` wave 1 rules: fresh worktree and branch, tests, merge
+  into `main` (no force, no push), mark merged items done, no questions.
+  Failures (tests, conflicts) are reported, not forced. If I answered
+  nothing, nothing is implemented. Skip paths that no longer exist and say
+  so. Differs from `ask-me` (one project, then works) and `wave-me-light`
+  (which writes the questions).
 - **park-me**: capture the idea as a ticket or note (not code) and return to
   what we were doing.
 - **ticket-me**: create a ticket for this (what we're discussing or pointing
