@@ -229,6 +229,10 @@ Rules:
   record the results I report, and say what changed in one line.
 - **show-me**: demonstrate with real output (run it, print it) instead of
   describing it.
+- **scan-me**: before answering, scan what I'm pointing at (normally the
+  current directory and its subdirectories) for relevant material, and use
+  the web if that is needed. Read-only: change nothing. Say briefly what you
+  looked at and base the answer on it.
 - **brief-me**: catch me up: what's done, what's pending, what needs my
   decision.
 - **status-me**: extremely quick overview of the current situation: where
