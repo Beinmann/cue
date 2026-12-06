@@ -70,7 +70,8 @@ Rules:
   no questions about clear items; tell me which ones you started. Wave 2:
   nothing is dropped. The unclear items are held back, not implemented. If
   the project has a `questions.md` (see `wave-me-light`), read it first:
-  entries already answered there count as answers, open ones are asked. Ask
+  entries marked answered there count as answers: answered items that are
+  not yet merged are clear now and go into wave 1; open ones are asked. Ask
   me your questions in one batch (as in `quiz-me`) in the foreground and
   discuss until each can be implemented competently, then implement those in
   the background too. Failures (tests, merge conflicts) are reported, not
@@ -79,25 +80,26 @@ Rules:
   least the date, in that item's commit. Only merged items are marked;
   held-back, failed and unmerged ones stay untouched. Never move items to
   an archive; I do that myself later.
-- **wave-me-light**: like `wave-me`, but wave 2 is deferred. Wave 1 is the
-  same: everything clear is implemented in the background by one agent, in
-  one worktree on one branch (one commit per item, one merge into `main`),
-  with the same marking of merged items. The unclear items are held back,
-  not implemented, and I am not asked now. Instead write them to
-  `questions.md` in the project's outer (notes) directory, the one holding
-  the ideas or notes collection I pointed at (create it if missing): one
-  section per held-back item with the source item, the question(s), and a
-  proposed default for each; mark open entries with ❓. Also register the
-  project once by appending its absolute path to `~/.claude/questions-index.md`
-  (one path per line, no duplicates, create if missing), so a global
-  controller (`collect-me`) never has to scan everything. Failures are
-  reported, not forced. Differs from `wave-me` (asks right away).
+- **wave-me-light**: like `wave-me`, but wave 2 is deferred. Wave 1 is
+  exactly as in `wave-me`, including the marking of merged items, and also
+  takes answered entries from `questions.md` that are not yet merged. The
+  unclear items are held back, not implemented, and I am not asked now.
+  Instead write them to `questions.md` in the project's outer (notes)
+  directory, the one holding the ideas or notes collection I pointed at
+  (create it if missing): one section per held-back item with the source
+  item, the question(s), and a proposed default for each; mark open entries
+  with ❓. Also register the project once by appending its absolute path to
+  `~/.claude/questions-index.md` (one path per line, no duplicates, create
+  if missing), so a global controller (`collect-me`) never has to scan
+  everything. Failures are reported, not forced. Differs from `wave-me`
+  (asks right away).
 - **collect-me**: controller for deferred questions, run from any
   directory. Read `~/.claude/questions-index.md`, then each listed
   project's `questions.md`. Ask me all open questions in one batch, grouped
   by project, each with its default so I can reply "yes" (❓ marks the
   questions). Write my answers back into that project's `questions.md`,
-  marking each entry answered with the date. Implement nothing and touch
+  marking each entry `answered YYYY-MM-DD` (and no longer ❓); the next
+  `wave-me` or `wave-me-light` in that project implements it. Implement nothing and touch
   nothing else. Skip paths that no longer exist and say so. Differs from
   `ask-me` (one project, then works) and `wave-me-light` (which writes the
   questions).
@@ -234,8 +236,7 @@ Rules:
   choose-me`, `spec-me choose-me`), decide on your own wherever a choice
   comes up: pick the best option and say in one line which one, instead of
   asking. It changes only who decides, nothing else. Differs from `snap-me`
-  (speed and effort) and `confirm-me` (the opposite: asks). Alone, apply it
-  to the current request.
+  (speed and effort) and `confirm-me` (the opposite: asks).
 - **agent-me**: combined with another keyword or request (`todo-me
   agent-me`, `wave-me agent-me`), use subagents for this task where they
   fit: independent parts in parallel, in the background if useful. If
