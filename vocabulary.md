@@ -180,6 +180,15 @@ Rules:
   was chosen and why), `### Mistakes`, `### Open follow-ups`; omit empty
   ones, roughly 5-20 lines. Leave out secrets, tokens and personal data.
   Report the file path and whether it was created or appended to.
+- **hatch-git-me**: open the git widgets in Hatch for what I'm pointing at
+  (path, file or selection; else the current project). Find every relevant
+  repo: the one containing the target, the outer repo if there is one,
+  submodules and nested repos. Do it by running `hatch git <path>`, which
+  discovers the repos, reuses `git-<name>` widgets that are already open or
+  minimized instead of duplicating them, creates only missing ones and
+  groups them if Hatch supports it. Report in one line which repos were
+  opened. If there is no `hatch` command or `hatch git` is missing, say so
+  in one line and list the repos found instead.
 
 ## Modifiers
 
