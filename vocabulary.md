@@ -38,6 +38,7 @@ Rules:
   - `progress-me`: ✅ done, 📍 current, 👉 next, ❓ waiting on me
   - `path-me`: as defined there
   - `wave-me`, `wave-me-light`: ❓ each held-back unclear item, ⚠️ failures
+  - `sweep-me`: ⚠️ failures
   - `quiz-me`, `chisel-me`, `ask-me`, `confirm-me`, `collect-me`: ❓ on the
     questions
   - all others: none, except ❓ for something waiting on me and ⚠️ for a
@@ -111,6 +112,25 @@ Rules:
   nothing, nothing is implemented. Skip paths that no longer exist and say
   so. Differs from `ask-me` (one project, then works) and `wave-me-light`
   (which writes the questions).
+- **sweep-me**: first half of a two-step round, the second half is
+  `collect-me`. Run from the overview project; the project list is the
+  `PROJECTS.md` in the current directory (if there is none, ask where it
+  is). Take the projects that have an ideas or tickets collection; skip
+  idle, deprecated and no-code (notes-only) projects and say which were
+  skipped. Start one background Agent subagent per project, at most 4
+  running at the same time. The Agent tool has no cwd, so tell each
+  subagent to cd into the project, read its outer and inner `CLAUDE.md`
+  and README first, then follow `wave-me-light` rules there: clear items
+  are implemented in a fresh worktree and branch, tested and merged into
+  `main` (no force, no push), merged items marked done; unclear items are
+  held back and written to that project's `questions.md` with proposed
+  defaults (marked with ❓); register the project in
+  `~/.claude/questions-index.md`. No questions to me; failures (tests,
+  conflicts) are reported, not forced. Report per project in a short list:
+  merged, parked as questions, failed. Then name `collect-me` as the next
+  step to answer the parked questions. Differs from `wave-me-light` (one
+  project) and `collect-me` (asks and implements the answers, creates no
+  questions).
 - **park-me**: capture the idea as a ticket or note (not code) and return to
   what we were doing.
 - **ticket-me**: create a ticket for this (what we're discussing or pointing
