@@ -305,8 +305,10 @@ Rules:
   concrete enough to follow one by one: the exact command or action, which
   file, and what output to check for. Every command to run goes on its own
   line, ideally in a code block, so I can copy the full line; several
-  commands go on consecutive lines, one per line. Status per step: todo / in progress /
-  done. Uses the most recent plan in the conversation, from context, no
+  commands go on consecutive lines, one per line. Never point to an
+  earlier message ("the commands from above"): write the commands out
+  again, or name the file that contains them. Status per step: todo / in
+  progress / done. Uses the most recent plan in the conversation, from context, no
   exploring; ask first if there is none or several. If asked again,
   continue from the first unfinished step, skip done ones, and say if the
   plan changed. Describe only, never execute. Differs from `nudge-me` (one
