@@ -128,7 +128,19 @@ Rules:
   `~/.claude/questions-index.md`. No questions to me; failures (tests,
   conflicts) are reported, not forced. Report per project in a short list:
   merged, parked as questions, failed. Then name `collect-me` as the next
-  step to answer the parked questions. Differs from `wave-me-light` (one
+  step to answer the parked questions. Optional extra lines after the
+  keyword, `<project>: <idea>` (one idea per line, a project may repeat,
+  `<project>` is an ID or a name from `PROJECTS.md`): group them by project
+  and hand them verbatim to that project's subagent as additional items
+  for its `wave-me-light` run (clear ones implemented and merged, unclear
+  ones held back in `questions.md`), and the subagent also records them in
+  the project's ideas or notes collection if it has one, so nothing is
+  lost. A project named this way is swept even if it would otherwise be
+  skipped (no collection, idle); a deprecated one is not, say so; a name
+  matching no project in `PROJECTS.md` is reported, not guessed. All other
+  eligible projects are swept as before. The per-project report also says
+  which handed-over ideas were merged, parked or failed. Without such
+  lines it behaves as described above. Differs from `wave-me-light` (one
   project) and `collect-me` (asks and implements the answers, creates no
   questions).
 - **park-me**: capture the idea as a ticket or note (not code) and return to
