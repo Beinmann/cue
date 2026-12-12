@@ -303,7 +303,9 @@ Rules:
 - **nudge-me**: tell me the one next action I should take, nothing else.
 - **step-me**: give me the next 2-4 steps of the current plan, small and
   concrete enough to follow one by one: the exact command or action, which
-  file, and what output to check for. Status per step: todo / in progress /
+  file, and what output to check for. Every command to run goes on its own
+  line, ideally in a code block, so I can copy the full line; several
+  commands go on consecutive lines, one per line. Status per step: todo / in progress /
   done. Uses the most recent plan in the conversation, from context, no
   exploring; ask first if there is none or several. If asked again,
   continue from the first unfinished step, skip done ones, and say if the
