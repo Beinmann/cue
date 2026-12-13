@@ -408,6 +408,24 @@ Rules:
   concrete wording only when I'm unsure how to phrase something. Differs from
   `quiz-me` and `chisel-me` (they ask questions, this judges), and
   `spec-me` (cases to confirm). Works with `widget-me` and `board-me`.
+- **second-me**: get an independent second opinion from a fresh subagent
+  on the current plan or on something recently built (a change, a file,
+  what I'm pointing at; else the most recent plan or build in the
+  conversation, from context). Ask first only if there is nothing to review
+  or several candidates. Start one Agent subagent in the foreground and
+  give it the material to review (the plan text, or the change or files to
+  read) but not my own conclusions or opinion, so it is not anchored. It is
+  read-only: it changes nothing and runs nothing destructive. It writes its
+  full raw report to a file (session scratchpad if known, else a temp file)
+  and gives the absolute path. Its answer: a one-line verdict, then
+  numbered points R1, R2, ... most important first, each tagged risk, gap
+  or improvement with a one-line suggested fix; at most 10-15 points, and
+  if it found more, one line saying so with the count. Then I relay the
+  verdict and points, may add my own opinion briefly, and give you the
+  absolute path of the raw report. Nothing is changed automatically; you
+  decide. Differs from `feedback-me` (I judge from context myself, no
+  subagent) and `agent-me` (modifier: use subagents to do work). Works with
+  `widget-me` and `board-me`.
 - **brainstorm-me**: think an idea through with me, as a discussion. The
   goal is to facilitate a conversation, not to deliver a verdict. Changes
   nothing: chat only, no files, no tickets, no code; read files only if the
