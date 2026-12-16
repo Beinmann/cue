@@ -185,8 +185,10 @@ Rules:
   Differs from `test-me` (I test) in that you state expectations and I
   check them. Works with `widget-me` and `board-me`.
 - **log-me**: write a log of this session into a dated file in `logs/` of
-  the project's outer directory. From context only: no exploring, no
-  commands beyond finding the outer dir. Find the outer dir in this order:
+  the project's outer directory. Work from context first. If context is thin
+  (e.g. after compaction), fill gaps with cheap read-only checks only: `git
+  log` since the previous section, `git status`, `git diff --stat`, the day's
+  last log section; no wider exploring. Find the outer dir in this order:
   (1) the superproject root if the project is a git submodule; (2) the
   nearest ancestor that is a git repo containing the project (gitignored
   nested clone); (3) the parent of the project repo if it is not a repo and
@@ -205,12 +207,25 @@ Rules:
   per session: a section covers only what happened since the previous
   `log-me` in this session (if you cannot tell, e.g. after compaction, read
   the last section of that day's file and continue from there); if nothing
-  is new, say so and write nothing. Section:
-  `## HH:MM – <short session goal>`, then `### Steps` (chronological, one
-  line each: what I asked, what you did with files touched and significant
-  commands, the result; failed attempts too), then `### Decisions` (what
-  was chosen and why), `### Mistakes`, `### Open follow-ups`; omit empty
-  ones, roughly 5-20 lines. Leave out secrets, tokens and personal data.
+  is new, say so and write nothing; only commits made during this session
+  count. Section:
+  `## HH:MM – <short session goal>`, then `### Steps` (chronological, the
+  path through the whole session: what I asked, what you did with files
+  touched, commit hashes, the commands that mattered with their results
+  trimmed to the relevant lines, dead ends and changes of direction, failed
+  attempts too; results and numbers such as test counts; multi-line entries
+  are fine), then `### Decisions` (what was chosen and why, alternatives
+  rejected and why), `### Mistakes` (and gotchas), `### Open follow-ups`
+  (the end state: done, untested, uncommitted, and the exact next step);
+  omit empty ones. Length follows the session, no cap: every commit, merge,
+  decision and failed attempt of the session appears. A short session stays
+  short (about 30 lines, no padding), a day-long one may reach 100-200+
+  lines. The log is for later agents (recent work, searching past changes,
+  debugging history), not for looks. Leave out secrets, tokens, passwords
+  and personal data; what else is sensitive depends on the project (see its
+  `CLAUDE.md`). Wrong information is never edited away: append a `## HH:MM
+  – Addendum` section at the end of the day's file saying which entry is
+  wrong and why (with the date if the entry is from an earlier day's file).
   Report the file path and whether it was created or appended to.
 - **hatch-git-me**: open git widgets in Hatch for what I'm pointing at
   (path, file or selection; else the current project). You decide which
