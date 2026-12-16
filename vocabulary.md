@@ -311,6 +311,15 @@ Rules:
 ## Output style
 
 - **tldr-me**: answer in 3 lines or fewer, conclusion first, no background.
+- **concise-me**: answer concisely, roughly 20 lines at most; leaving out
+  details is fine. Mostly a modifier (`brief-me concise-me`), in
+  exceptions used alone. If an important question is open, pose it to me.
+  If you want to say more, point out that you only show the most relevant
+  information and can go into detail. It encourages a turn-based
+  conversation: focus intentionally on the most relevant part right now
+  and name problems. Alone, apply it to the current request or redo the
+  last answer. Differs from `tldr-me` (3 lines, conclusion only) and
+  `snap-me` (speed and effort, not length).
 
 ## Report only (change nothing)
 
