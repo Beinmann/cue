@@ -287,6 +287,20 @@ Rules:
   comes up: pick the best option and say in one line which one, instead of
   asking. It changes only who decides, nothing else. Differs from `snap-me`
   (speed and effort) and `confirm-me` (the opposite: asks).
+- **dowse-me**: combined with another keyword or request (`land-me
+  dowse-me`, `implement-me dowse-me`), a preliminary go: I skimmed the plan
+  and it looks sensible, so proceed without waiting for further approval,
+  but do not mistake it for my full approval of everything you do. The go
+  covers only what I skimmed. Scope creep, surprises and deviations from
+  the plan are not covered: stop or flag them. It is no sign-off: it gives
+  no permission for hard-to-reverse or outward-facing actions beyond the
+  plan (push, delete, force, publishing), and keep the work easy to undo
+  (branch or worktree, small commits). In the final report list plainly
+  what you assumed or decided on the way and what I should still review,
+  so a later real review is easy. It changes only how much approval is
+  implied, nothing else. Alone, apply it to the plan or change just
+  proposed or discussed. Differs from `confirm-me` (asks before), `choose-me`
+  (who decides) and `snap-me` (speed).
 - **agent-me**: combined with another keyword or request (`todo-me
   agent-me`, `wave-me agent-me`), use subagents for this task where they
   fit: independent parts in parallel, in the background if useful. If
