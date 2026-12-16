@@ -287,6 +287,22 @@ Rules:
   comes up: pick the best option and say in one line which one, instead of
   asking. It changes only who decides, nothing else. Differs from `snap-me`
   (speed and effort) and `confirm-me` (the opposite: asks).
+- **nod-me**: combined with another keyword or request (`land-me nod-me`,
+  `implement-me nod-me`), a preliminary go: I only skimmed the plan and it
+  looks sensible, so proceed without waiting for more approval, but this is
+  not my full approval of everything you do. The go covers only that one
+  plan and grants no permission beyond it. Small surprises that are easy
+  to undo: carry on and flag them. Anything outside the plan, a plan that
+  changed meanwhile, or anything hard to reverse (push, delete, force,
+  publish): stop. Under background keywords (`land-me`, `wave-me`), which
+  cannot ask, stop that item and report it. With `confirm-me`, that one
+  wins: ask first. End the final report, also after an early stop, with a
+  short list of what you assumed or decided on your own and what I should
+  still review. Alone, apply it to the latest plan or proposal; if there
+  is none or several, ask which. It changes only how much approval is
+  implied, nothing else. Differs from `confirm-me` (asks first),
+  `choose-me` (who decides) and `snap-me` (speed). For plans that matter,
+  use `concise-me` first to get a short overview.
 - **agent-me**: combined with another keyword or request (`todo-me
   agent-me`, `wave-me agent-me`), use subagents for this task where they
   fit: independent parts in parallel, in the background if useful. If
