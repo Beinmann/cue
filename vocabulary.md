@@ -147,6 +147,15 @@ Rules:
   what we were doing.
 - **ticket-me**: create a ticket for this (what we're discussing or pointing
   at). Ticket only, no code.
+- **pin-me**: bookmark this (what we're discussing or pointing at) to
+  come back to later in this same session, then return to the current
+  work. Writes nothing and changes nothing: no file, ticket or note. Keep
+  a running numbered list of pins (P1, P2, ...) in the conversation, say
+  in one line what you pinned, and suggest the next open pin at an
+  opportune moment (the current task is finished, a natural pause). Restate
+  the list when I ask, and again after compaction as far as you still know
+  it. Differs from `park-me` and `ticket-me` (capture it permanently for
+  outside this session) and `todo-me` (plan for the current goal).
 - **ask-me**: ask me 2-5 questions in one batch, then go ahead with the
   work on my answers, no further confirmation. Questions only where the
   answer changes what you build, each with a proposed default so I can reply
@@ -390,7 +399,9 @@ Rules:
   uncommitted or unmerged work of this session; leftover worktrees,
   branches, background agents, temp files; important new information in
   context not yet logged (`log-me`); ideas or follow-ups mentioned but not
-  parked or ticketed; open questions or decisions waiting on me. Unpushed
+  parked or ticketed; pins (`pin-me`) not yet handled, each with the
+  action: do it now, or make it permanent with `park-me` or `ticket-me`;
+  open questions or decisions waiting on me. Unpushed
   commits are info only, not a blocker. An uncommitted log of today (or
   yesterday) is not an open item (unless a push is planned); only warn
   when logs of about 3 or more days lie uncommitted. Verdict first: "Safe to close,
