@@ -372,6 +372,17 @@ Rules:
 - **status-me**: extremely quick overview of the current situation: where
   we are, plus 1-2 next actions. Max 3 sentences or 4 short bullets, no
   background. Answer from context without exploring; fast over thorough.
+- **mirror-me**: show me that you understood what I said, asked, or the
+  plan as a whole, so I can see we are still aligned. Play it back in 1-2
+  sentences, in your own words, carrying only the most important points
+  (goal, key constraint, what happens next); optionally add a tiny visual
+  (e.g. `A -> B -> C`) or, rarely, one emoji from the Visual alphabet. Change
+  nothing and explore nothing: answer from context. If you are not sure
+  what I mean, say so in one line and ask one question instead of faking
+  understanding. Differs from `status-me` (where we are, next actions),
+  `brief-me` (done / pending / decisions), `tldr-me` (shortens your last
+  answer) and `chisel-me` (asks questions and writes an implementation
+  summary): this only reflects my intent back.
 - **close-me**: I am unsure whether this session can be closed safely: tell
   me what is still open, or that nothing is. Changes nothing, fixes
   nothing. Answer from context plus quick read-only checks (`git status`,
