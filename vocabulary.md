@@ -421,15 +421,18 @@ Rules:
   uncommitted or unmerged work of this session; leftover worktrees,
   branches, background agents, temp files; important new information in
   context not yet logged (`log-me`); ideas or follow-ups mentioned but not
-  parked or ticketed; pins (`pin-me`) not yet handled, each with the
-  action: do it now, or make it permanent with `park-me` or `ticket-me`;
-  open questions or decisions waiting on me. Unpushed
-  commits are info only, not a blocker. An uncommitted log of today (or
-  yesterday) is not an open item (unless a push is planned); only warn
-  when logs of about 3 or more days lie uncommitted. Verdict first: "Safe to close,
-  nothing left", or a short list of open items, each naming the action or
-  keyword that resolves it (e.g. "commit the 2 changed files", "`log-me`:
-  decision on X not logged"). No long prose.
+  parked or ticketed; pins (`pin-me`) not yet handled; open questions or
+  decisions waiting on me. Unpushed commits are info only, not a blocker.
+  An uncommitted log of today (or yesterday) is not an open item (unless
+  a push is planned); only warn when logs of about 3 or more days lie
+  uncommitted. Output is super short: verdict first ("Safe to close,
+  nothing left"), or at most 5 lines, one per open item, each only
+  naming the problem in about 3-6 words (e.g. "- uncommitted files
+  (outer dir)", "- changes not pushed", "- decision on X not logged"),
+  no fixing keyword, no file names, no prose. Group items if there are
+  more than 5. Details only on request ("close-me more", or I ask what a
+  line means): then per item what exactly and the action or keyword that
+  resolves it (e.g. `log-me`, `park-me`, `ticket-me`, a commit).
 - **path-me**: show me the path this session is on, visually in chat.
   Answer from context, normally in one turn after some thinking: no
   exploring and no changes. Rarely a tool call or a counter question is
