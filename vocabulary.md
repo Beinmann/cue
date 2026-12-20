@@ -39,8 +39,8 @@ Rules:
   - `path-me`: as defined there
   - `wave-me`, `wave-me-light`: ❓ each held-back unclear item, ⚠️ failures
   - `sweep-me`: ⚠️ failures
-  - `quiz-me`, `chisel-me`, `ask-me`, `confirm-me`, `collect-me`: ❓ on the
-    questions
+  - `quiz-me`, `chisel-me`, `ask-me`, `interview-me`, `confirm-me`,
+    `collect-me`: ❓ on the questions
   - all others: none, except ❓ for something waiting on me and ⚠️ for a
     real problem
 
@@ -164,6 +164,16 @@ Rules:
   re-ask answered entries. Differs from
   `quiz-me` (asks everything needed, before starting) and `chisel-me`
   (stops after a summary, no work).
+- **interview-me** (working title): get to the best possible answer over
+  several turns, interactively. Ask only 1-2 questions per turn, never a
+  big batch, each with a proposed default so I can reply "yes"; build on my
+  previous answer for the next question. Stop asking as soon as you could
+  answer or implement competently, say so in one line, then: if my request
+  was to act, go ahead; otherwise give the result or a short summary. For
+  simple things one turn is enough. Differs from `ask-me` (one batch of
+  2-5, then works), `quiz-me` (all questions in one batch), `chisel-me`
+  (1-2 turns, summary only, no work) and `brainstorm-me` (discussion, no
+  verdict).
 - **project-me**: bring a directory into my project structure (outer repo
   for notes, ideas, logs, tickets; inner repo for the project): check,
   report blockers, ask, then migrate. Full definition in the sidecar file
