@@ -350,6 +350,12 @@ Rules:
 ## Report only (change nothing)
 
 - **nudge-me**: tell me the one next action I should take, nothing else.
+- **options-me**: propose 2-4 distinct directions to go from here, from
+  context, no exploring, nothing changed. One line each: the direction and
+  its main upside or cost. Mark the one you recommend, with the reason in
+  one line, and end by asking which to take. Differs from `path-me` (shows
+  the path so far), `brainstorm-me` (discussion about one idea), `nudge-me`
+  (one action) and `step-me` (steps of an already chosen plan).
 - **step-me**: give me the next 2-4 steps of the current plan, small and
   concrete enough to follow one by one: the exact command or action, which
   file, and what output to check for. Every command to run goes on its own
