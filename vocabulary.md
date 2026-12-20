@@ -75,9 +75,15 @@ Rules:
   not yet merged are clear now and go into wave 1; open ones are asked. Ask
   me your questions in one batch (as in `quiz-me`) in the foreground and
   discuss until each can be implemented competently, then implement those in
-  the background too. Failures (tests, merge conflicts) are reported, not
-  forced. Marking: once an item is merged into `main`, mark it as done in
-  place in the collection I pointed at (ideas file, list, ticket), with at
+  the background too. If my answers still leave items unclear or raise new
+  questions, you may ask one more round, but only when really necessary
+  (rare; most runs have a single round): the goal is turning ideas into
+  product quickly, not a long interview. Be critical of my input, not
+  accepting: if an answer or idea has a clear flaw, conflicts with existing
+  keywords or rules, or carries a risk, say so briefly and ask before
+  implementing that item. Failures (tests, merge conflicts) are reported,
+  not forced. Marking: once an item is merged into `main`, mark it as done
+  in place in the collection I pointed at (ideas file, list, ticket), with at
   least the date, in that item's commit. Only merged items are marked;
   held-back, failed and unmerged ones stay untouched. Never move items to
   an archive; I do that myself later.
