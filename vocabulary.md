@@ -39,8 +39,8 @@ Rules:
   - `path-me`: as defined there
   - `wave-me`, `wave-me-light`: ❓ each held-back unclear item, ⚠️ failures
   - `sweep-me`: ⚠️ failures
-  - `quiz-me`, `chisel-me`, `ask-me`, `confirm-me`, `collect-me`: ❓ on the
-    questions
+  - `quiz-me`, `chisel-me`, `ask-me`, `interview-me`, `confirm-me`,
+    `collect-me`: ❓ on the questions
   - all others: none, except ❓ for something waiting on me and ⚠️ for a
     real problem
 
@@ -75,9 +75,15 @@ Rules:
   not yet merged are clear now and go into wave 1; open ones are asked. Ask
   me your questions in one batch (as in `quiz-me`) in the foreground and
   discuss until each can be implemented competently, then implement those in
-  the background too. Failures (tests, merge conflicts) are reported, not
-  forced. Marking: once an item is merged into `main`, mark it as done in
-  place in the collection I pointed at (ideas file, list, ticket), with at
+  the background too. If my answers still leave items unclear or raise new
+  questions, you may ask one more round, but only when really necessary
+  (rare; most runs have a single round): the goal is turning ideas into
+  product quickly, not a long interview. Be critical of my input, not
+  accepting: if an answer or idea has a clear flaw, conflicts with existing
+  keywords or rules, or carries a risk, say so briefly and ask before
+  implementing that item. Failures (tests, merge conflicts) are reported,
+  not forced. Marking: once an item is merged into `main`, mark it as done
+  in place in the collection I pointed at (ideas file, list, ticket), with at
   least the date, in that item's commit. Only merged items are marked;
   held-back, failed and unmerged ones stay untouched. Never move items to
   an archive; I do that myself later.
@@ -164,6 +170,16 @@ Rules:
   re-ask answered entries. Differs from
   `quiz-me` (asks everything needed, before starting) and `chisel-me`
   (stops after a summary, no work).
+- **interview-me** (working title): get to the best possible answer over
+  several turns, interactively. Ask only 1-2 questions per turn, never a
+  big batch, each with a proposed default so I can reply "yes"; build on my
+  previous answer for the next question. Stop asking as soon as you could
+  answer or implement competently, say so in one line, then: if my request
+  was to act, go ahead; otherwise give the result or a short summary. For
+  simple things one turn is enough. Differs from `ask-me` (one batch of
+  2-5, then works), `quiz-me` (all questions in one batch), `chisel-me`
+  (1-2 turns, summary only, no work) and `brainstorm-me` (discussion, no
+  verdict).
 - **project-me**: bring a directory into my project structure (outer repo
   for notes, ideas, logs, tickets; inner repo for the project): check,
   report blockers, ask, then migrate. Full definition in the sidecar file
@@ -350,6 +366,12 @@ Rules:
 ## Report only (change nothing)
 
 - **nudge-me**: tell me the one next action I should take, nothing else.
+- **options-me**: propose 2-4 distinct directions to go from here, from
+  context, no exploring, nothing changed. One line each: the direction and
+  its main upside or cost. Mark the one you recommend, with the reason in
+  one line, and end by asking which to take. Differs from `path-me` (shows
+  the path so far), `brainstorm-me` (discussion about one idea), `nudge-me`
+  (one action) and `step-me` (steps of an already chosen plan).
 - **step-me**: give me the next 2-4 steps of the current plan, small and
   concrete enough to follow one by one: the exact command or action, which
   file, and what output to check for. Every command to run goes on its own
