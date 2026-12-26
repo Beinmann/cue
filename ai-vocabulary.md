@@ -132,6 +132,17 @@ rules and the Visual alphabet there apply to these too.
   itself. Report in one line which repos were opened. If there is no
   `hatch` command or `hatch git` is missing, say so in one line and list
   the repos found instead.
+- **reload-me**: update the keywords on this machine, then reload the global
+  instructions into this chat. The clone of this vocabulary is the path in
+  `cue-source`, next to the global instructions file (`~/.claude/` for
+  Claude); if that file or the path is missing, ask me. In the clone run
+  `git pull --ff-only`, then `./install.sh claude` (or your agent's target).
+  If the pull fails (offline, diverged, dirty), say so and still install
+  what is there; never force, stash or reset. Then read again, even though
+  an older copy is in context: the global instructions file, every file it
+  imports with an `@` line, and `ai-vocabulary.md` next to it (`keywords/`
+  sidecars only when needed). The newly read text wins over the older copy.
+  Say briefly what changed.
 
 ## Modifiers
 

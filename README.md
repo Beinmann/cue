@@ -16,6 +16,10 @@ one of them is used.
 ./install.sh file <path>       # anywhere else
 ```
 
+The three global targets also get a `cue-source` file next to them, holding
+the path of this clone, so the `reload-me` keyword can update and reload from
+any project.
+
 Re-running replaces only the managed block between the markers, so the rest
 of the target file is left alone. Start a new agent session afterwards;
 instruction files are read at session start.

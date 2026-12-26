@@ -2,6 +2,8 @@
 # Install vocabulary.md into an agent's global (or a project's) instructions file.
 # ai-vocabulary.md (keywords read on demand) is copied next to the target, and
 # sidecar files in keywords/ to a keywords/ dir there.
+# For claude/codex/gemini the path of this clone is written to cue-source next
+# to the target (used by reload-me).
 # Idempotent: the block between the markers is replaced on re-run.
 #
 #   ./install.sh claude            -> ~/.claude/CLAUDE.md
@@ -22,7 +24,7 @@ case "${1:-}" in
   gemini)  target="$HOME/.gemini/GEMINI.md" ;;
   file)    target="${2:?usage: install.sh file <path>}" ;;
   project) target="${2:-.}/AGENTS.md" ;;
-  *) sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  *) sed -n '2,13p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
 
 mkdir -p "$(dirname "$target")"
@@ -57,4 +59,9 @@ if [ -d "$here/keywords" ]; then
   mkdir -p "$(dirname "$target")/keywords"
   cp "$here"/keywords/*.md "$(dirname "$target")/keywords/"
 fi
+# Lets reload-me find this clone from any project. Global targets only: a
+# project directory must not get a machine-specific path.
+case "$1" in
+  claude|codex|gemini) printf '%s\n' "$here" > "$(dirname "$target")/cue-source" ;;
+esac
 echo "installed vocabulary into $target"

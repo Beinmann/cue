@@ -206,7 +206,7 @@ before doing anything else, unless its content is already in context. Never
 guess a definition from the name. The same applies when a keyword below
 refers to one of these.
 
-- Acting: `land-me`, `implement-me`, `wave-me-light`, `collect-me`, `sweep-me`, `pin-me`, `project-me`, `spec-me`, `hatch-git-me`
+- Acting: `land-me`, `implement-me`, `wave-me-light`, `collect-me`, `sweep-me`, `pin-me`, `project-me`, `spec-me`, `hatch-git-me`, `reload-me`
 - Modifiers: `widget-me`, `board-me`, `confirm-me`, `snap-me`, `choose-me`, `nod-me`, `agent-me`
 - Output style: `concise-me`
 - Report only (change nothing): `options-me`, `test-me`, `scan-me`, `brief-me`, `status-me`, `mirror-me`, `path-me`, `todo-me`, `chisel-me`, `feedback-me`, `second-me`, `brainstorm-me`, `progress-me`
