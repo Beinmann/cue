@@ -1,8 +1,12 @@
 # AI vocabulary
 
 Short keywords I teach an AI agent once, instead of retyping instructions.
-`vocabulary.md` is the single source; `install.sh` copies it into whichever
-agent's instructions file you use.
+`vocabulary.md` and `ai-vocabulary.md` are the source; `install.sh` installs
+them for whichever agent you use. `vocabulary.md` goes into the instructions
+file and is loaded every session, so it holds only the often used and very
+short keywords plus a list of all other names. Their definitions are in
+`ai-vocabulary.md`, copied next to the instructions file and read only when
+one of them is used.
 
 ```
 ./install.sh claude            # ~/.claude/CLAUDE.md (global, all projects)
@@ -16,7 +20,7 @@ Re-running replaces only the managed block between the markers, so the rest
 of the target file is left alone. Start a new agent session afterwards;
 instruction files are read at session start.
 
-To change a keyword: edit `vocabulary.md`, commit, then re-run `install.sh`
+To change a keyword: edit the file that defines it, commit, then re-run `install.sh`
 on each machine after `git pull`. `./update.sh` does both: it pulls
 (fast-forward only) and runs `install.sh claude`.
 

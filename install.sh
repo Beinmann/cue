@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Install vocabulary.md into an agent's global (or a project's) instructions file.
-# Sidecar files in keywords/ are copied to a keywords/ dir next to the target.
+# ai-vocabulary.md (keywords read on demand) is copied next to the target, and
+# sidecar files in keywords/ to a keywords/ dir there.
 # Idempotent: the block between the markers is replaced on re-run.
 #
 #   ./install.sh claude            -> ~/.claude/CLAUDE.md
@@ -21,7 +22,7 @@ case "${1:-}" in
   gemini)  target="$HOME/.gemini/GEMINI.md" ;;
   file)    target="${2:?usage: install.sh file <path>}" ;;
   project) target="${2:-.}/AGENTS.md" ;;
-  *) sed -n '2,9p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 1 ;;
+  *) sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 1 ;;
 esac
 
 mkdir -p "$(dirname "$target")"
@@ -46,6 +47,9 @@ sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$tmp"
   printf '%s\n' "$end"
 } > "$target"
 rm -f "$tmp"
+
+# Keywords that vocabulary.md only lists by name, read on demand.
+cp "$here/ai-vocabulary.md" "$(dirname "$target")/"
 
 # Sidecar files: keywords whose full definition lives in keywords/*.md are
 # copied next to the target file, where vocabulary.md refers to them.
