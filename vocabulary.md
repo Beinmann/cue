@@ -108,10 +108,12 @@ Rules:
   holds `CLAUDE.md` or `logs/`, or the working directory if it is a non-git
   dir containing the project repo. If none fits (project dir only), ask
   where to write and write nothing before the answer. Do not stage or commit
-  the log by default; only when I ask (e.g. `log-me commit`), commit just
-  that day's log file in the repo that holds `logs/`, message "Add log
-  YYYY-MM-DD" (new file) or "Update log YYYY-MM-DD" (appended), never
-  push. File: `logs/log-YYYY-MM-DD.md` (create `logs/` if missing). The
+  the log or the notes below by default; only when I ask (e.g. `log-me
+  commit`), commit just that day's log file in the repo that holds `logs/`,
+  message "Add log YYYY-MM-DD" (new file) or "Update log YYYY-MM-DD"
+  (appended), plus the `docs/` changes `log-me` made, in the repo that holds
+  them, never push. File: `logs/log-YYYY-MM-DD.md` (create `logs/` if
+  missing). The
   log day starts at 06:00: take the date from the current time minus 6
   hours, so before 06:00 it is still the previous day's file (the section
   heading keeps the real clock time). Never overwrite or rewrite existing
@@ -139,7 +141,17 @@ Rules:
   `CLAUDE.md`). Wrong information is never edited away: append a `## HH:MM
   – Addendum` section at the end of the day's file saying which entry is
   wrong and why (with the date if the entry is from an earlier day's file).
-  Report the file path and whether it was created or appended to.
+  Notes: after the log, also improve the project's notes so future sessions
+  have an easier time. Add only what a future session would otherwise get
+  wrong or lose time rediscovering and cannot easily see from the code or git
+  history (a non-obvious setup step, a trap, a statement in the docs that
+  this session proved wrong); most calls change nothing here. Edit files in
+  `docs/` directly: correct or extend the existing file first, create a new
+  one only if the fact fits nowhere. Never edit `CLAUDE.md` for this:
+  suggest the change in chat and wait for my yes. Nothing private goes into
+  a public repo. List the changed files in the log section.
+  Report the log file path, whether it was created or appended to, and any
+  notes changed or suggested.
 
 ## Output style
 
