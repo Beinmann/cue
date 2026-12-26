@@ -22,30 +22,6 @@ rules and the Visual alphabet there apply to these too.
   not push unless I say so). Commit only your own changes. If the working
   tree already has unrelated uncommitted changes, or tests fail, stop, tell
   me honestly and ask what to do instead of committing.
-- **wave-me**: I point at a collection of things to do (list, tickets,
-  notes, selection) and want it done in two waves. Wave 1: everything clear
-  enough to implement is implemented in the background by one agent, in one
-  worktree on one branch (one commit per item, one merge into `main`, as in
-  `land-me`). Only a large change may get its own agent and branch. Ask me
-  no questions about clear items; tell me which ones you started. Wave 2:
-  nothing is dropped. The unclear items are held back, not implemented. If
-  the project has a `questions.md` (see `wave-me-light`), read it first:
-  entries marked answered there count as answers: answered items that are
-  not yet merged are clear now and go into wave 1; open ones are asked. Ask
-  me your questions in one batch (as in `quiz-me`) in the foreground and
-  discuss until each can be implemented competently, then implement those in
-  the background too. If my answers still leave items unclear or raise new
-  questions, you may ask one more round, but only when really necessary
-  (rare; most runs have a single round): the goal is turning ideas into
-  product quickly, not a long interview. Be critical of my input, not
-  accepting: if an answer or idea has a clear flaw, conflicts with existing
-  keywords or rules, or carries a risk, say so briefly and ask before
-  implementing that item. Failures (tests, merge conflicts) are reported,
-  not forced. Marking: once an item is merged into `main`, mark it as done
-  in place in the collection I pointed at (ideas file, list, ticket), with at
-  least the date, in that item's commit. Only merged items are marked;
-  held-back, failed and unmerged ones stay untouched. Never move items to
-  an archive; I do that myself later.
 - **wave-me-light**: like `wave-me`, but wave 2 is deferred. Wave 1 is
   exactly as in `wave-me`, including the marking of merged items, and also
   takes answered entries from `questions.md` that are not yet merged. The

@@ -46,6 +46,30 @@ Rules:
 
 ## Acting
 
+- **wave-me**: I point at a collection of things to do (list, tickets,
+  notes, selection) and want it done in two waves. Wave 1: everything clear
+  enough to implement is implemented in the background by one agent, in one
+  worktree on one branch (one commit per item, one merge into `main`, as in
+  `land-me`). Only a large change may get its own agent and branch. Ask me
+  no questions about clear items; tell me which ones you started. Wave 2:
+  nothing is dropped. The unclear items are held back, not implemented. If
+  the project has a `questions.md` (see `wave-me-light`), read it first:
+  entries marked answered there count as answers: answered items that are
+  not yet merged are clear now and go into wave 1; open ones are asked. Ask
+  me your questions in one batch (as in `quiz-me`) in the foreground and
+  discuss until each can be implemented competently, then implement those in
+  the background too. If my answers still leave items unclear or raise new
+  questions, you may ask one more round, but only when really necessary
+  (rare; most runs have a single round): the goal is turning ideas into
+  product quickly, not a long interview. Be critical of my input, not
+  accepting: if an answer or idea has a clear flaw, conflicts with existing
+  keywords or rules, or carries a risk, say so briefly and ask before
+  implementing that item. Failures (tests, merge conflicts) are reported,
+  not forced. Marking: once an item is merged into `main`, mark it as done
+  in place in the collection I pointed at (ideas file, list, ticket), with at
+  least the date, in that item's commit. Only merged items are marked;
+  held-back, failed and unmerged ones stay untouched. Never move items to
+  an archive; I do that myself later.
 - **park-me**: capture the idea as a ticket or note (not code) and return to
   what we were doing.
 - **ticket-me**: create a ticket for this (what we're discussing or pointing
@@ -165,7 +189,7 @@ before doing anything else, unless its content is already in context. Never
 guess a definition from the name. The same applies when a keyword below
 refers to one of these.
 
-- Acting: `land-me`, `implement-me`, `wave-me`, `wave-me-light`, `collect-me`, `sweep-me`, `pin-me`, `project-me`, `spec-me`, `hatch-git-me`
+- Acting: `land-me`, `implement-me`, `wave-me-light`, `collect-me`, `sweep-me`, `pin-me`, `project-me`, `spec-me`, `hatch-git-me`
 - Modifiers: `widget-me`, `board-me`, `confirm-me`, `snap-me`, `choose-me`, `nod-me`, `agent-me`
 - Output style: `concise-me`
 - Report only (change nothing): `options-me`, `test-me`, `scan-me`, `brief-me`, `status-me`, `mirror-me`, `path-me`, `todo-me`, `chisel-me`, `feedback-me`, `second-me`, `brainstorm-me`, `progress-me`
