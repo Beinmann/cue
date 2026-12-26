@@ -46,6 +46,11 @@ Rules:
 
 ## Acting
 
+- **log-close-me**: `log-me`, then `close-me`, in one go. Both work as
+  defined, with one difference: if `log-me` finds no fitting outer
+  directory, do not ask, create `logs/` under the current directory (if
+  missing) and write there. The log is written first, so `close-me` judges
+  the state after it.
 - **wave-me**: I point at a collection of things to do (list, tickets,
   notes, selection) and want it done in two waves. Wave 1: everything clear
   enough to implement is implemented in the background by one agent, in one
